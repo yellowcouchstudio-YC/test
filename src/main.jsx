@@ -3,8 +3,9 @@ import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowUpRight, Menu, X, Play, Volume2, VolumeX } from 'lucide-react';
 import './style.css';
 
-// Selected Work: five films, with a balanced two-column editorial layout.
+// Selected Work: six films, with a balanced two-column editorial layout.
 const projects = [
+  { id: "apres-la-mer", title: "APRÈS LA MER", description: "Fragrance · Cinematic Spec Commercial", video: "/projects/apres-la-mer.mp4", poster: "/projects/apres-la-mer.jpg", color: "warm", aspect: "16 / 9" },
   { id: 'taskora', title: 'TASKORA — TAKE BACK YOUR DAY', description: 'AI Personal Assistant · Commercial', video: '/projects/taskora-take-back-your-day.mp4', poster: '/projects/taskora-take-back-your-day.jpg', color: 'warm', aspect: '16 / 9' },
   { id: 'girls-fashion', title: "GIRLS' FASHION", description: 'Baby & Kids Boutique · Social Media Campaign', video: '/projects/girls-fashion.mp4', poster: '/projects/girls-fashion.jpg', color: 'gold', aspect: '1072 / 1928' },
   { id: '3004', title: '3004 — GROW SMARTER', description: 'Small Garden Planning App · Investor Presentation', video: '/projects/3004-grow-smarter.mp4', poster: '/projects/3004-grow-smarter.jpg', color: 'green', aspect: '16 / 9' },
@@ -200,7 +201,7 @@ function App() {
           <div className="work-head reveal"><h2 className="work-title"><TypeLine tight parts={[{text:'SELECTED'}]}/><TypeLine tight parts={[{text:'WORK'}]} start={10}><span className="brand-punct" aria-hidden="true"></span></TypeLine></h2><p>A collection of worlds we've brought to life.</p></div>
           <div className="work-mosaic" aria-label="Selected work projects">
             <div className="work-mosaic-top">
-              <WorkCard project={projectById.taskora} onOpen={setSelected}/>
+              <WorkCard project={projectById["apres-la-mer"]} onOpen={setSelected}/>
               <WorkCard project={projectById.collection} onOpen={setSelected}/>
             </div>
             <div className="work-mosaic-lower">
@@ -208,7 +209,10 @@ function App() {
                 <WorkCard project={projectById['boys-fashion']} onOpen={setSelected}/>
                 <WorkCard project={projectById['girls-fashion']} onOpen={setSelected}/>
               </div>
-              <WorkCard project={projectById['3004']} onOpen={setSelected}/>
+              <div className="work-mosaic-landscape">
+                <WorkCard project={projectById.taskora} onOpen={setSelected}/>
+                <WorkCard project={projectById["3004"]} onOpen={setSelected}/>
+              </div>
             </div>
           </div>
           
@@ -246,9 +250,9 @@ function App() {
     <footer className="site-footer"><a className="wordmark" href="#top" aria-label="Yellow Couch Studio — back to top"><img src="/yellow-couch-logo.svg" alt="Yellow Couch Studio" /></a><span>© {new Date().getFullYear()} YELLOW COUCH STUDIO</span><a className="footer-email" href="mailto:yellowcouchstudio@gmail.com">yellowcouchstudio@gmail.com</a><a href="#top">BACK TO TOP ↑</a></footer>
     {selected && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setSelected(null); }}>
       <div className={'project-modal' + (selected.aspect !== '16 / 9' ? ' is-portrait' : '')} role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" aria-describedby="project-dialog-description">
-        <div className="modal-header"><span>YELLOW COUCH / SELECTED WORK</span><button ref={closeButton} className="modal-close" type="button" onClick={() => setSelected(null)} aria-label="Close project"><X size={24}/></button></div>
+        <div className="modal-header"><button ref={closeButton} className="modal-close" type="button" onClick={() => setSelected(null)} aria-label="Close project"><X size={24}/></button></div>
         {videoError ? <div className="modal-video-unavailable">The full project video is being prepared for the website.</div> :
-          <video key={selected.id} ref={modalVideo} className="modal-video" controls playsInline preload="metadata" poster={selected.poster} onError={() => setVideoError(true)} aria-label={selected.title+' video'}>
+          <video key={selected.id} ref={modalVideo} className="modal-video" autoPlay controls playsInline preload="metadata" poster={selected.poster} onError={() => setVideoError(true)} aria-label={selected.title+' video'}>
             <source src={selected.video} type="video/mp4" onError={() => setVideoError(true)}/>
           </video>}
         <div className="modal-description"><h3 id="project-dialog-title">{selected.title}</h3><p id="project-dialog-description">{selected.description}</p></div>

@@ -674,3 +674,20 @@ body{background:var(--deep)}.section-container{width:min(calc(100% - 72px),1580p
 @media(prefers-reduced-motion:reduce){
   .opening-sound-toggle{transition:none}
 }
+
+/* Six-film editorial mosaic, identical proportions on every screen. */
+.work-mosaic-landscape{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--mosaic-gap);min-width:0}
+.work-mosaic-landscape>.work-card{aspect-ratio:16 / 9}
+/* Frameless cinema overlay. */
+.modal-backdrop{background:rgba(0,0,0,.82)}
+.project-modal,.project-modal.is-portrait{background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible;color:#f6e3c5;width:min(100%,1120px,calc(65vh * 16 / 9))}
+.project-modal.is-portrait{width:min(100%,calc(65vh * 9 / 16))}
+.modal-header{height:auto;display:flex;justify-content:flex-end;padding:0 0 8px}
+.modal-close{color:#f6e3c5;padding:5px;background:transparent;border:0}
+.modal-close:hover,.modal-close:focus-visible{color:#f2b31a}
+.project-modal .modal-video,.project-modal.is-portrait .modal-video{display:block;width:100%;height:auto;max-width:100%;max-height:65vh;aspect-ratio:auto;object-fit:contain;border-radius:12px;margin:0 auto;background:#000}
+.modal-video-unavailable{border-radius:12px}
+.modal-description{display:block;padding:16px 0 0;color:#f6e3c5}
+.modal-description h3{font-size:clamp(17px,2vw,25px);line-height:1.15;font-weight:600;letter-spacing:-.02em}
+.modal-description p{color:#f6e3c5;opacity:.78;font-size:13px;margin:6px 0 0;max-width:none}
+@media(max-width:760px){.modal-backdrop{padding:16px}.modal-header{padding:0 0 6px}.project-modal .modal-video,.project-modal.is-portrait .modal-video{border-radius:8px}.modal-description{padding:12px 0 0}}
